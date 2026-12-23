@@ -1,0 +1,21 @@
+# Project settings that differ from the ESP-IDF defaults. sdkconfig is generated
+# from this file: after changing it, delete sdkconfig and build again.
+CONFIG_IDF_TARGET="esp32s3"
+
+# USB: one HID interface for FIDO, one serial port for the console
+CONFIG_TINYUSB_CDC_ENABLED=y
+CONFIG_TINYUSB_HID_COUNT=1
+
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+
+# The first PIN is entered from the main task
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=6144
+
+# Digits and warnings in large text
+CONFIG_LV_FONT_MONTSERRAT_20=y
+CONFIG_LV_FONT_MONTSERRAT_28=y
+
+# Flash and NVS encryption stay off here. See sdkconfig.secure.
+CONFIG_SECURE_FLASH_ENC_ENABLED=n
+CONFIG_NVS_ENCRYPTION=n

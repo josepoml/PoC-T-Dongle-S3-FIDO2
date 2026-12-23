@@ -1,0 +1,6 @@
+# Used only by the secured firmware (tools/secure.sh). Everything starts later
+# than in partitions.csv to leave room for a larger bootloader.
+# Name,   Type, SubType,  Offset,   Size,     Flags
+nvs,      data, nvs,      0x11000,  0x6000,
+nvs_key,  data, nvs_keys, 0x17000,  0x1000,   encrypted
+factory,  app,  factory,  0x20000,  0x1C0000,

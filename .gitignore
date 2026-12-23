@@ -1,0 +1,7 @@
+build/
+managed_components/
+.cache/
+.clangd
+__pycache__/
+build_secure/
+secure_keys/

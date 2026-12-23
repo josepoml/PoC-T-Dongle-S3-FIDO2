@@ -1,0 +1,29 @@
+# Settings of the secured firmware, added to sdkconfig.defaults by
+# tools/secure.sh. A normal "idf.py build" never uses this file.
+#
+# DANGER: the first start of this firmware burns eFuses PERMANENTLY. Always use
+# tools/secure.sh, which checks that your own keys are in the chip first.
+
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions_secure.csv"
+CONFIG_PARTITION_TABLE_OFFSET=0x10000
+
+# Encrypt the flash with the key you burned
+CONFIG_SECURE_FLASH_ENC_ENABLED=y
+CONFIG_SECURE_FLASH_ENCRYPTION_AES128=y
+
+# Run only firmware signed with your key
+CONFIG_SECURE_BOOT=y
+CONFIG_SECURE_BOOT_V2_ENABLED=y
+CONFIG_SECURE_BOOT_BUILD_SIGNED_BINARIES=y
+CONFIG_SECURE_BOOT_SIGNING_KEY="secure_keys/sign1.pem"
+CONFIG_SECURE_BOOT_FLASH_BOOTLOADER_DEFAULT=y
+
+# Keep USB flashing possible: the chip encrypts what it receives, and Secure Boot
+# rejects anything you did not sign. Release mode would close this for good.
+CONFIG_SECURE_FLASH_ENCRYPTION_MODE_DEVELOPMENT=y
+CONFIG_SECURE_FLASH_UART_BOOTLOADER_ALLOW_ENC=y
+CONFIG_SECURE_INSECURE_ALLOW_DL_MODE=y
+
+# Encrypt credentials and PINs. The chip creates these keys by itself.
+CONFIG_NVS_ENCRYPTION=y
+CONFIG_NVS_SEC_KEY_PROTECT_USING_FLASH_ENC=y
